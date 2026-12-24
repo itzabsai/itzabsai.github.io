@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITZ A.B.S - AI Assistant</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#160c1d;color:#fff;
+  font-family:Arial,sans-serif;
+  min-height:100vh;display:flex;
+  justify-content:center;align-items:center;
+}
+.app{
+  width:96%;height:92vh;min-height:600px;
+  display:flex;background:#080609;
+  border:1px solid #4d2858;border-radius:24px;
+  overflow:hidden;box-shadow:0 0 50px #a020ff30;
+}
+.sidebar{
+  width:245px;background:#050505;
+  padding:20px 14px;display:flex;
+  flex-direction:column;flex-shrink:0;
+}
+.brand{display:flex;align-items:center;gap:10px;
+font-size:21px;font-weight:bold;padding:8px}
+.logo{
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#fff,#a020ff);
+  color:#160820;font-weight:bold;
+}
+.newchat{
+  margin:22px 0 25px;padding:13px;
+  border-radius:10px;background:#29252d;
+  color:white;border:1px solid #403747;
+  cursor:pointer;text-align:left;
+}
+.heading{font-size:12px;color:#888;margin:12px 7px}
+.menu{
+  padding:12px 10px;color:#c8c1cd;
+  font-size:14px;border-radius:8px;
+  cursor:pointer;
+}
+.menu:hover,.active{background:#21152b;color:#d7a4ff}
+.upgrade{
+  margin-top:auto;background:#17121c;
+  border:1px solid #392446;border-radius:15px;
+  padding:18px 12px;text-align:center;
+}
+.upgrade p{font-size:11px;color:#aaa;line-height:1.6;margin:10px 0}
+.upgrade button{
+  background:#34263c;color:white;border:0;
+  border-radius:8px;padding:10px;width:100%;
+}
+.main{
+  flex:1;min-width:0;position:relative;
+  background:radial-gradient(ellipse at 65% 25%,#49234f 0%,#211026 38%,#100912 78%);
+  display:flex;flex-direction:column;
+}
+.topbar{
+  height:65px;padding:0 24px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;
+}
+.topbar button{
+  background:#080609;border:1px solid #34223b;
+  color:white;border-radius:20px;
+  padding:10px 15px;cursor:pointer;
+}
+.workspace{
+  flex:1;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:20px;overflow:auto;
+}
+.orb{
+  width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#f4d5ff,#b54cff 30%,#32136c 65%,#080b25);
+  box-shadow:0 0 25px #a844ff, inset 0 0 15px #fff;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  50%{transform:translateY(-12px);box-shadow:0 0 42px #b84cff}
+}
+.welcome{font-size:23px;font-weight:400;margin:20px 0 85px;text-align:center}
+.suggestions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.suggestions button{
+  background:#080609;color:white;border:1px solid #3c2a42;
+  padding:10px 15px;border-radius:22px;cursor:pointer;
+}
+.chatbox{
+  width:min(650px,100%);background:#1c151f;
+  border:1px solid #86518f;border-radius:17px;
+  padding:17px;box-shadow:0 0 20px #a43cff12;
+}
+.chatbox textarea{
+  width:100%;height:75px;resize:none;
+  background:transparent;border:0;outline:0;
+  color:white;font-size:15px;
+}
+.chatbox textarea::placeholder{color:#aaa}
+.chattools{display:flex;justify-content:space-between;align-items:center}
+.chattools button{
+  background:transparent;border:0;color:#c6b8cf;
+  padding:8px;cursor:pointer;
+}
+.send{
+  background:#a33cff!important;color:white!important;
+  border-radius:50%!important;width:38px;height:38px;
+}
+.cards{
+  width:min(650px,100%);display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-top:10px;
+}
+.card{
+  background:#080609;border:1px solid #302334;
+  border-radius:15px;padding:17px;
+  min-height:115px;cursor:pointer;
+  transition:.2s;
+}
+.card:hover{border-color:#a34bdb;transform:translateY(-4px)}
+.card .symbol{font-size:19px;margin-bottom:12px}
+.card h3{font-size:14px;margin-bottom:9px}
+.card p{font-size:11px;color:#aaa;line-height:1.5}
+#response{
+  width:min(650px,100%);color:#eee;
+  line-height:1.7;margin:15px 0;
+  white-space:pre-wrap;
+}
+@media(max-width:700px){
+  body{display:block}
+  .app{width:100%;height:100vh;min-height:0;border:0;border-radius:0}
+  .sidebar{width:65px;padding:12px 5px}
+  .brand{justify-content:center;padding:5px}
+  .brandname,.menu span,.heading,.upgrade,.newchat span{display:none}
+  .newchat{text-align:center;padding:12px 5px}
+  .menu{text-align:center;padding:13px 3px}
+  .topbar{padding:0 10px}
+  .topbar button{font-size:11px;padding:9px}
+  .workspace{padding:12px}
+  .welcome{font-size:19px;margin-bottom:55px}
+  .cards{grid-template-columns:1fr}
+  .card{min-height:auto}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">✦</div>
+    <span class="brandname">ITZ A.B.S</span>
+  </div>
+
+  <button class="newchat" onclick="newChat()">＋ <span>New Chat</span></button>
+
+  <div class="heading">FEATURES</div>
+  <div class="menu active">◉ <span>Chat</span></div>
+  <div class="menu">▣ <span>Archived</span></div>
+  <div class="menu">▤ <span>Library</span></div>
+
+  <div class="heading">WORKSPACES</div>
+  <div class="menu">▧ <span>New Project</span></div>
+  <div class="menu">▧ <span>Image Generator</span></div>
+  <div class="menu">▧ <span>Presentation</span></div>
+  <div class="menu">▧ <span>AI Tools</span></div>
+
+  <div class="upgrade">
+    <div>♛</div>
+    <h4>ITZ A.B.S AI</h4>
+    <p>Your creative AI workspace. Explore, create and discover.</p>
+    <button onclick="alert('Premium features coming soon!')">Explore More</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <button>ITZ AI ⌄</button>
+    <div>
+      <button onclick="alert('Settings coming soon!')">Configuration ⚙</button>
+      <button onclick="exportChat()">Export ↥</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="orb"></div>
+    <h1 class="welcome" id="welcome">Ready to Create Something New?</h1>
+
+    <div id="response"></div>
+
+    <div class="suggestions">
+      <button onclick="setPrompt('Create an image idea')">Create Image ▧</button>
+      <button onclick="setPrompt('Help me brainstorm an idea')">Brainstorm ♧</button>
+      <button onclick="setPrompt('Help me make a plan')">Make a plan ▤</button>
+    </div>
+
+    <div class="chatbox">
+      <textarea id="prompt" placeholder="✦  Ask Anything..."></textarea>
+      <div class="chattools">
+        <div>
+          <button onclick="alert('File upload coming soon!')">↗ Attach</button>
+          <button onclick="alert('Settings coming soon!')">☷ Settings</button>
+          <button onclick="alert('More options coming soon!')">▦ Options</button>
+        </div>
+        <button class="send" onclick="sendMessage()">↑</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card" onclick="setPrompt('Help me create an image')">
+        <div class="symbol">▧</div>
+        <h3>Image Generator</h3>
+        <p>Create high-quality image ideas from text.</p>
+      </div>
+      <div class="card" onclick="setPrompt('Help me create a presentation')">
+        <div class="symbol">▤</div>
+        <h3>AI Presentation</h3>
+        <p>Turn your ideas into engaging presentations.</p>
+      </div>
+      <div class="card" onclick="setPrompt('Help me write some code')">
+        <div class="symbol">〈/〉</div>
+        <h3>Dev Assistant</h3>
+        <p>Generate clean and useful code.</p>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+function setPrompt(text){
+  document.getElementById('prompt').value=text;
+  document.getElementById('prompt').focus();
+}
+function newChat(){
+  document.getElementById('prompt').value='';
+  document.getElementById('response').textContent='';
+  document.getElementById('welcome').style.display='block';
+}
+function sendMessage(){
+  const box=document.getElementById('prompt');
+  const response=document.getElementById('response');
+  const message=box.value.trim();
+  if(!message)return;
+  document.getElementById('welcome').style.display='none';
+  response.textContent='You: '+message+
+    '\n\nITZ A.B.S AI interface is ready. Connect an AI service to enable real AI answers.';
+  box.value='';
+}
+function exportChat(){
+  const text=document.getElementById('response').textContent;
+  const file=new Blob([text],{type:'text/plain'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(file);
+  link.download='ITZ-ABS-chat.txt';
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+</script>
+</body>
+</html>
